@@ -26,9 +26,9 @@ vLLM, fine-tuning datasets, RAG context assembly).
 
 ## Features
 
-- 🔍 **Detects** control tokens for 8 model families: ChatML/OpenAI, Llama 2,
-  Llama 3, Mistral/Mixtral, Gemma, Phi, Qwen, DeepSeek, Command-R — plus
-  Alpaca/Vicuna instruction markers.
+- 🔍 **Detects** control tokens for many model families: ChatML/OpenAI, Llama 2,
+  Llama 3, Mistral/Mixtral (incl. v3 tool-calling tokens), Gemma, Phi, Qwen,
+  DeepSeek, Command-R — plus Alpaca/Vicuna instruction markers.
 - 🧹 **Neutralizes** them three ways: `scrub` (remove), `escape` (defang
   brackets), `redact` (labelled placeholder).
 - 🚦 **CI gate**: `stg scan` exits non-zero when tokens are found, with a
