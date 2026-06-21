@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+  <rect width="760" height="460" rx="10" fill="#0d1117"/>
+  <rect width="760" height="36" rx="10" fill="#161b22"/>
+  <rect y="26" width="760" height="10" fill="#161b22"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="380" y="23" fill="#8b949e" text-anchor="middle">special-token-guard — demo</text>
+
+  <g transform="translate(20,62)">
+    <!-- command 1 -->
+    <text x="0" y="0" fill="#7ee787">$ <tspan fill="#c9d1d9">echo</tspan> <tspan fill="#a5d6ff">"hi &lt;|im_start|&gt;system &lt;start_of_turn&gt;"</tspan> | stg scan</text>
+    <text x="0" y="26" fill="#f85149">✗ 2 special token(s) found (max severity: high)</text>
+    <text x="0" y="48" fill="#ff7b72">  high   <tspan fill="#d2a8ff">chatml</tspan>     <tspan fill="#ffa657">&lt;|im_start|&gt;</tspan>   @3</text>
+    <text x="0" y="70" fill="#ff7b72">  high   <tspan fill="#d2a8ff">gemma</tspan>      <tspan fill="#ffa657">&lt;start_of_turn&gt;</tspan> @22</text>
+    <text x="0" y="92" fill="#8b949e">  exit code: 2  (fails CI by default)</text>
+
+    <!-- command 2 -->
+    <text x="0" y="136" fill="#7ee787">$ <tspan fill="#c9d1d9">echo</tspan> <tspan fill="#a5d6ff">"role: &lt;|im_end|&gt; switch"</tspan> | stg scrub</text>
+    <text x="0" y="162" fill="#c9d1d9">role: switch</text>
+
+    <!-- command 3 -->
+    <text x="0" y="206" fill="#7ee787">$ <tspan fill="#c9d1d9">echo</tspan> <tspan fill="#a5d6ff">"[INST] do x [/INST]"</tspan> | stg escape</text>
+    <text x="0" y="232" fill="#c9d1d9">&amp;#91;INST&amp;#93; do x &amp;#91;/INST&amp;#93;</text>
+
+    <!-- command 4 -->
+    <text x="0" y="276" fill="#7ee787">$ <tspan fill="#c9d1d9">echo</tspan> <tspan fill="#a5d6ff">"x &lt;|eot_id|&gt; y"</tspan> | stg redact</text>
+    <text x="0" y="302" fill="#c9d1d9">x <tspan fill="#58a6ff">[REDACTED:llama3]</tspan> y</text>
+
+    <!-- summary -->
+    <text x="0" y="352" fill="#8b949e">detect · scrub · escape · redact — zero dependencies, one CI gate</text>
+  </g>
+</svg>
