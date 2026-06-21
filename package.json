@@ -1,0 +1,40 @@
+{
+  "name": "special-token-guard",
+  "version": "1.0.0",
+  "description": "Detect and neutralize LLM chat-template special tokens (ChatML, Llama, Mistral, Gemma, Qwen, DeepSeek, Command-R) in untrusted text. Zero-dependency CLI + library and CI gate against Special Token Injection.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "special-token-guard": "bin/cli.js",
+    "stg": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "llm",
+    "prompt-injection",
+    "special-tokens",
+    "chatml",
+    "chat-template",
+    "llama",
+    "security",
+    "guardrail",
+    "sti",
+    "ci"
+  ],
+  "author": "Ayubjon",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
