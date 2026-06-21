@@ -9,7 +9,7 @@ import {
 } from '../src/tokens.js';
 
 test('registry exposes the documented families', () => {
-  for (const f of ['chatml', 'llama3', 'llama2', 'gemma', 'phi', 'deepseek', 'commandr', 'instruct']) {
+  for (const f of ['chatml', 'llama3', 'llama2', 'mistral', 'gemma', 'phi', 'deepseek', 'commandr', 'instruct']) {
     assert.ok(FAMILIES.includes(f), `missing family ${f}`);
   }
 });

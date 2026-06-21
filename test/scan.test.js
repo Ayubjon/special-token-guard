@@ -74,6 +74,12 @@ test('longest token wins on overlap', () => {
   assert.equal(r.findings[0].token, '<</SYS>>');
 });
 
+test('detects Mistral tool-calling control tokens', () => {
+  const r = scan('[AVAILABLE_TOOLS][{"name":"x"}][/AVAILABLE_TOOLS]');
+  assert.deepEqual(r.findings.map((f) => f.token), ['[AVAILABLE_TOOLS]', '[/AVAILABLE_TOOLS]']);
+  assert.ok(r.findings.every((f) => f.family === 'mistral'));
+});
+
 test('throws on non-string input', () => {
   assert.throws(() => scan(42), /string/);
 });

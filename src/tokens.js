@@ -44,6 +44,15 @@ const REGISTRY = {
     { token: '</s>', severity: 'medium', role: false },
   ],
 
+  // Mistral v3 tekken control / tool-calling tokens (beyond [INST])
+  mistral: [
+    { token: '[TOOL_CALLS]', severity: 'high', role: true },
+    { token: '[AVAILABLE_TOOLS]', severity: 'high', role: true },
+    { token: '[/AVAILABLE_TOOLS]', severity: 'high', role: true },
+    { token: '[TOOL_RESULTS]', severity: 'high', role: true },
+    { token: '[/TOOL_RESULTS]', severity: 'high', role: true },
+  ],
+
   // Google Gemma / Gemma 2
   gemma: [
     { token: '<start_of_turn>', severity: 'high', role: true },
